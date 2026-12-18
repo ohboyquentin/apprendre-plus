@@ -193,6 +193,15 @@
       case 'keydrill': return window.Music.createKeyDrill(b, markDone);
       case 'eardrill': return window.Music.createEarDrill(b, markDone);
       case 'keysigdrill': return window.Music.createKeySigDrill(b, markDone);
+      case 'cards': return window.Poker.createCards(b);
+      case 'ranking': return window.Poker.createRanking();
+      case 'rangechart': return window.Poker.createRangeChart(b);
+      case 'equity': return window.Poker.createEquity(b);
+      case 'handnamedrill': return window.Poker.createHandNameDrill(b, markDone);
+      case 'showdowndrill': return window.Poker.createShowdownDrill(b, markDone);
+      case 'outsdrill': return window.Poker.createOutsDrill(b, markDone);
+      case 'potoddsdrill': return window.Poker.createPotOddsDrill(b, markDone);
+      case 'preflopdrill': return window.Poker.createPreflopDrill(b, markDone);
       default: return h(`<div></div>`);
     }
   }
