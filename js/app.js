@@ -33,6 +33,9 @@
     const nav = document.getElementById('topnav');
     nav.innerHTML = `<a href="#/" class="${activeId ? '' : 'active'}">Accueil</a>` +
       COURSES.map(c => `<a href="#/${c.id}" class="${c.id === activeId ? 'active' : ''}">${c.icon} ${c.title}</a>`).join('');
+    // Sur mobile, la ligne défile : on montre la catégorie active
+    const act = nav.querySelector('a.active');
+    if (act && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = act.offsetLeft - nav.clientWidth / 2 + act.offsetWidth / 2;
   }
 
   // ---------- Pages ----------

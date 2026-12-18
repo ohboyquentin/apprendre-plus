@@ -461,3 +461,30 @@ kbd { background: var(--card-2); border: 1px solid var(--border); border-radius:
 .metro-dots .dot { width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.1); transition: background .05s; }
 .metro-dots .dot.accent { outline: 2px solid var(--course); outline-offset: 2px; }
 .metro-dots .dot.on { background: var(--course); }
+
+/* ============ Barre du haut sur mobile ============ */
+@media (max-width: 760px) {
+  .topbar {
+    flex-direction: column; align-items: stretch; gap: 8px;
+    padding: calc(10px + env(safe-area-inset-top)) 0 8px;
+  }
+  .brand { padding: 0 16px; font-size: 1.1rem; }
+  .brand-logo { width: 30px; height: 30px; }
+  /* Catégories sur une seule ligne, qu'on fait défiler du doigt */
+  .topnav {
+    flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 0 16px 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    scroll-padding: 0 16px;
+  }
+  .topnav::-webkit-scrollbar { display: none; }
+  .topnav a {
+    flex: 0 0 auto; white-space: nowrap; font-size: .9rem; padding: 6px 12px;
+    border: 1px solid var(--border); border-radius: 999px;
+  }
+  .topnav a.active { border-color: var(--accent); }
+  /* Encadrés « Bibliothèque des ouvertures » etc. : texte en pleine largeur */
+  .op-banner { flex-wrap: wrap; gap: 10px 14px; padding: 16px; }
+  .op-banner .icon { font-size: 2rem; }
+  .op-banner > span:nth-child(2) { flex: 1 1 0; min-width: 0; }
+  .op-banner .go { flex-basis: 100%; text-align: right; }
+}
