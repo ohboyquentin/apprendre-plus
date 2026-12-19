@@ -202,6 +202,35 @@
       case 'outsdrill': return window.Poker.createOutsDrill(b, markDone);
       case 'potoddsdrill': return window.Poker.createPotOddsDrill(b, markDone);
       case 'preflopdrill': return window.Poker.createPreflopDrill(b, markDone);
+      case 'goboard': return window.Go.createBoard(b);
+      case 'gosequence': return window.Go.createSequence(b);
+      case 'goproblem': return window.Go.createProblem(b, markDone);
+      case 'goplay': return window.Go.createGame(b);
+      case 'morsetable': return window.Morse.createTable(b);
+      case 'natotable': return window.Morse.createNatoTable(b);
+      case 'morsetrans': return window.Morse.createTranslator(b);
+      case 'morsetiming': return window.Morse.createTimingBar(b);
+      case 'morsekey': return window.Morse.createKey(b);
+      case 'morseread': return window.Morse.createReadDrill(b, markDone);
+      case 'morsewrite': return window.Morse.createWriteDrill(b, markDone);
+      case 'morselisten': return window.Morse.createListenDrill(b, markDone);
+      case 'natodrill': return window.Morse.createNatoDrill(b, markDone);
+      case 'kanatable': return window.Japanese.createKanaTable(b);
+      case 'vocab': return window.Japanese.createVocab(b);
+      case 'phrases': return window.Japanese.createPhrases(b);
+      case 'conjtable': return window.Japanese.createConjTable(b);
+      case 'kanadrill': return window.Japanese.createKanaDrill(b, markDone);
+      case 'vocabdrill': return window.Japanese.createVocabDrill(b, markDone);
+      case 'conjdrill': return window.Japanese.createConjDrill(b, markDone);
+      case 'mathdrill': return window.Mental.createDrill(b, markDone);
+      case 'mathexample': return window.Mental.createExample(b);
+      case 'guitarchords': return window.Guitar.createChords(b);
+      case 'guitarneck': return window.Guitar.createFretboard(b);
+      case 'guitartab': return window.Guitar.createTab(b);
+      case 'guitarstrum': return window.Guitar.createStrum(b);
+      case 'guitartuner': return window.Guitar.createTuner(b);
+      case 'guitardrill': return window.Guitar.createChordDrill(b, markDone);
+      case 'guitarfretdrill': return window.Guitar.createFretDrill(b, markDone);
       default: return h(`<div></div>`);
     }
   }
