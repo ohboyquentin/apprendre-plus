@@ -4,7 +4,7 @@
  * (et on la garde en mémoire) ; sans Internet, on sert la copie enregistrée.
  * Si tu ajoutes un fichier au site, ajoute-le aussi à la liste FILES ci-dessous.
  */
-const CACHE = 'apprendre-plus-v7';
+const CACHE = 'apprendre-plus-v11';
 const FILES = [
   './',
   'index.html',
@@ -19,6 +19,7 @@ const FILES = [
   'js/japanese.js',
   'js/mental.js',
   'js/guitar.js',
+  'js/piano.js',
   'js/courses/echecs.js',
   'js/courses/geoguessr.js',
   'js/courses/rubiks.js',
@@ -29,7 +30,11 @@ const FILES = [
   'js/courses/japonais.js',
   'js/courses/calcul.js',
   'js/courses/guitare.js',
+  'js/courses/piano.js',
   'js/data/ouvertures.js',
+  'js/review.js',
+  'js/badges.js',
+  'js/backup.js',
   'js/app.js',
   'icons/apple-touch-icon.png',
   'icons/favicon.png',

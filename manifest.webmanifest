@@ -1,7 +1,7 @@
 {
   "name": "Apprendre+ — Tutoriels des bases au top niveau",
   "short_name": "Apprendre+",
-  "description": "Échecs, GeoGuessr, Rubik's Cube, Musique, Poker, Go, Morse, Japonais, Calcul mental et Guitare : des parcours interactifs des bases au top niveau.",
+  "description": "Échecs, GeoGuessr, Rubik's Cube, Musique, Poker, Go, Morse, Japonais, Calcul mental, Guitare et Piano : des parcours interactifs des bases au top niveau.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

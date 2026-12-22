@@ -17,6 +17,7 @@
     progress[c] = progress[c] || {};
     if (v) progress[c][l] = true; else delete progress[c][l];
     save();
+    if (v) { window.Review.activity(); window.Badges.check(isDone); }
   }
   function courseStats(course) {
     const total = course.lessons.length;
@@ -29,9 +30,12 @@
   const findCourse = id => COURSES.find(c => c.id === id);
   const progressBar = (pct) => `<div class="progress"><span style="width:${pct}%"></span></div>`;
 
+  const doneFn = (c, l) => isDone(c, l);
   function renderNav(activeId) {
     const nav = document.getElementById('topnav');
     nav.innerHTML = `<a href="#/" class="${activeId ? '' : 'active'}">Accueil</a>` +
+      `<a href="#/revision" class="${activeId === 'revision' ? 'active' : ''}">🔁 Révision${window.Review.pending(doneFn) ? '<span class="rv-dot" title="À faire aujourd\'hui"></span>' : ''}</a>` +
+      `<a href="#/badges" class="${activeId === 'badges' ? 'active' : ''}">🏅 Badges</a>` +
       COURSES.map(c => `<a href="#/${c.id}" class="${c.id === activeId ? 'active' : ''}">${c.icon} ${c.title}</a>`).join('');
     // Sur mobile, la ligne défile : on montre la catégorie active
     const act = nav.querySelector('a.active');
@@ -59,10 +63,28 @@
         <h1>Apprends tout, <span class="accent">des bases au top niveau</span></h1>
         <p>Des parcours progressifs, des exercices interactifs et des quiz pour progresser à ton rythme.</p>
       </section>
+      ${window.Review.homeCard(doneFn)}
+      ${window.Badges.homeCard(doneFn)}
       <div class="grid">
         ${cards}
         <div class="course-card soon"><div class="icon">✨</div><h2>Bientôt…</h2><p>De nouveaux thèmes arrivent. Chaque thème est un simple fichier dans <code>js/courses/</code>.</p></div>
       </div>`;
+  }
+
+  function reviewPage() {
+    renderNav('revision');
+    document.documentElement.style.setProperty('--course', '#6ea8ff');
+    window.Review.page(app, doneFn, () => { renderNav('revision'); window.Badges.check(isDone); });
+  }
+  function backupPage() {
+    renderNav('sauvegarde');
+    document.documentElement.style.setProperty('--course', '#6ea8ff');
+    window.Backup.page(app);
+  }
+  function badgesPage() {
+    renderNav('badges');
+    document.documentElement.style.setProperty('--course', '#ffc857');
+    window.Badges.page(app, doneFn);
   }
 
   function coursePage(course) {
@@ -231,6 +253,12 @@
       case 'guitartuner': return window.Guitar.createTuner(b);
       case 'guitardrill': return window.Guitar.createChordDrill(b, markDone);
       case 'guitarfretdrill': return window.Guitar.createFretDrill(b, markDone);
+      case 'pianofree': return window.Piano.createFree(b);
+      case 'pianokeys': return window.Piano.createKeys(b);
+      case 'pianochords': return window.Piano.createChords(b);
+      case 'pianosong': return window.Piano.createSong(b, markDone);
+      case 'pianoread': return window.Piano.createReadDrill(b, markDone);
+      case 'pianochorddrill': return window.Piano.createChordDrill(b, markDone);
       default: return h(`<div></div>`);
     }
   }
@@ -242,12 +270,14 @@
     b.questions.forEach((q, qi) => {
       const qEl = h(`<div class="q"><div class="q-title">${qi + 1}. ${q.q}</div><div class="options"></div></div>`);
       const opts = qEl.querySelector('.options');
-      q.options.forEach((o, oi) => {
+      // réponses mélangées : la bonne n'est pas toujours à la même place
+      window.Review.shuffle(q.options.map((o, oi) => ({ o, oi }))).forEach(({ o, oi }) => {
         const btn = h(`<button class="opt">${o}</button>`);
+        if (oi === q.answer) btn.dataset.good = '1';
         btn.onclick = () => {
           const all = opts.querySelectorAll('.opt');
           all.forEach(x => x.disabled = true);
-          all[q.answer].classList.add('correct');
+          opts.querySelector('[data-good]').classList.add('correct');
           if (oi !== q.answer) btn.classList.add('wrong'); else correct++;
           if (q.explain) qEl.appendChild(h(`<div class="explain">${q.explain}</div>`));
           answered++;
@@ -493,6 +523,9 @@
       const op = parts[2] && OPENINGS.find(o => o.id === parts[2]);
       if (op) openingPage(course, op); else openingsList(course);
     }
+    else if (parts[0] === 'revision') reviewPage();
+    else if (parts[0] === 'badges') badgesPage();
+    else if (parts[0] === 'sauvegarde') backupPage();
     else if (!course) homePage();
     else if (!parts[1]) coursePage(course);
     else {
@@ -503,8 +536,9 @@
   }
 
   document.getElementById('reset-progress').onclick = () => {
-    if (confirm('Effacer toute ta progression ?')) { progress = {}; save(); route(); }
+    if (confirm('Effacer toute ta progression, y compris tes révisions, ta série de jours et tes badges ?')) { progress = {}; save(); window.Review.reset(); window.Badges.reset(); route(); }
   };
   window.addEventListener('hashchange', route);
+  window.Badges.check(isDone); // badges déjà mérités par la progression existante
   route();
 })();

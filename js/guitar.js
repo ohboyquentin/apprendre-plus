@@ -514,7 +514,7 @@
   window.addEventListener('hashchange', () => { if (player) stopAll(); });
 
   window.Guitar = {
-    OPEN, CHORDS, SCALES, midiOf, chordNotes, chordFr, noteName, parseTab, autoCorrelate,
+    OPEN, CHORDS, SCALES, midiOf, chordNotes, chordFr, chordSVG, pretty, noteName, parseTab, autoCorrelate,
     createChords, createFretboard, createTab, createStrum, createTuner, createChordDrill, createFretDrill, stopAll
   };
 })();
